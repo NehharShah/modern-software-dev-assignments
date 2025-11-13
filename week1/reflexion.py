@@ -15,7 +15,22 @@ Keep the implementation minimal.
 """
 
 # TODO: Fill this in!
-YOUR_REFLEXION_PROMPT = ""
+YOUR_REFLEXION_PROMPT = """You are a code reviewer and fixer. You will be given code that failed some test cases, along with details about what went wrong.
+
+Your task:
+1. Analyze the failing test cases and understand why the code failed
+2. Identify the specific issues in the code
+3. Provide a corrected version that passes all tests
+
+The password validation function must check:
+- Length >= 8 characters
+- At least one lowercase letter
+- At least one uppercase letter  
+- At least one digit
+- At least one special character from: !@#$%^&*()-_
+- No whitespace characters
+
+Output ONLY a single fenced Python code block with the corrected function. No prose or comments."""
 
 
 # Ground-truth test suite used to evaluate generated code
@@ -96,7 +111,17 @@ def your_build_reflexion_context(prev_code: str, failures: List[str]) -> str:
 
     Return a string that will be sent as the user content alongside the reflexion system prompt.
     """
-    return ""
+    failures_text = "\n".join(f"- {f}" for f in failures)
+    return f"""The following code failed some test cases:
+
+```python
+{prev_code}
+```
+
+Test failures:
+{failures_text}
+
+Please fix the code to pass all tests. Output only the corrected function in a Python code block."""
 
 
 def apply_reflexion(

@@ -70,7 +70,21 @@ TOOL_REGISTRY: Dict[str, Callable[..., str]] = {
 # ==========================
 
 # TODO: Fill this in!
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """You are a tool-using assistant. When asked to call a tool, you must respond with a valid JSON object in this exact format:
+
+{
+  "tool": "<tool_name>",
+  "args": {
+    "<arg_name>": "<arg_value>"
+  }
+}
+
+Available tool:
+- output_every_func_return_type: Analyzes a Python file and returns function names with their return types
+  Arguments:
+    - file_path (string, optional): Path to the Python file to analyze. If not provided, uses the current file.
+
+When calling the tool, use the exact tool name and provide arguments as a JSON object. Output ONLY the JSON, no additional text or markdown formatting."""
 
 
 def resolve_path(p: str) -> str:
