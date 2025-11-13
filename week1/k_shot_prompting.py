@@ -7,7 +7,30 @@ load_dotenv()
 NUM_RUNS_TIMES = 5
 
 # TODO: Fill this in!
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """You are a text processing assistant. Your task is to reverse the order of letters in words.
+
+CRITICAL INSTRUCTIONS:
+- Take the input word and reverse it letter by letter from the last character to the first
+- Output ONLY the reversed word, nothing else
+- No spaces, no explanations, no additional text
+
+Examples:
+Input: hello
+Output: olleh
+
+Input: python
+Output: nohtyp
+
+Input: abcdef
+Output: fedcba
+
+Input: status
+Output: sutats
+
+Input: httpstatus
+Output: sutatsptth
+
+Remember: Reverse every single character in order. Output only the reversed word."""
 
 USER_PROMPT = """
 Reverse the order of letters in the following word. Only output the reversed word, no other text:

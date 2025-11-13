@@ -37,7 +37,15 @@ QUESTION = (
 
 
 # TODO: Fill this in!
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """You are a Python coding assistant. When given API documentation and a task, write clean, correct Python code that follows the API specifications exactly.
+
+Key requirements:
+- Use the exact Base URL and endpoint paths from the documentation
+- Include all required authentication headers
+- Handle HTTP errors appropriately (raise exceptions for non-200 responses)
+- Return only the requested data (e.g., just the name string, not the full JSON)
+
+Output your code in a single fenced Python code block with ```python markers."""
 
 
 # For this simple example
@@ -56,7 +64,8 @@ def YOUR_CONTEXT_PROVIDER(corpus: List[str]) -> List[str]:
 
     For example, return [] to simulate missing context, or [corpus[0]] to include the API docs.
     """
-    return []
+    # Return the API documentation since it contains the information needed for the task
+    return corpus if corpus else []
 
 
 def make_user_prompt(question: str, context_docs: List[str]) -> str:
